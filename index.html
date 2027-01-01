@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anniversaries: Leaders' Birthdays & Deathdays</title>
+  <meta name="description" content="Today's date, time and weather, plus the birthdays and deathdays of world leaders." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <span>Anniversaries</span>
+    </div>
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard: date / time / weather / year -->
+    <section class="dashboard">
+      <article class="card clock-card">
+        <p class="eyebrow" id="weekday">—</p>
+        <h1 class="time" id="time">--:--</h1>
+        <p class="date" id="date">—</p>
+        <p class="muted small" id="tz">—</p>
+      </article>
+
+      <article class="card weather-card" id="weatherCard">
+        <div class="card-head">
+          <p class="eyebrow">Weather</p>
+          <button class="link-btn" id="changeCity">Change</button>
+        </div>
+        <div id="weatherBody" class="weather-body">
+          <p class="muted">Finding your location…</p>
+        </div>
+        <form id="cityForm" class="city-form hidden">
+          <input id="cityInput" type="text" placeholder="Search a city…" autocomplete="off" />
+          <button type="submit">Go</button>
+        </form>
+      </article>
+
+      <article class="card year-card">
+        <p class="eyebrow">This year</p>
+        <div class="year-stats">
+          <div><span class="stat" id="dayOfYear">—</span><span class="muted small">day of year</span></div>
+          <div><span class="stat" id="weekNo">—</span><span class="muted small">ISO week</span></div>
+          <div><span class="stat" id="daysLeft">—</span><span class="muted small">days left</span></div>
+        </div>
+        <div class="progress"><div class="progress-fill" id="yearProgress"></div></div>
+        <p class="muted small" id="yearPct">—</p>
+      </article>
+    </section>
+
+    <!-- Highlight: today or next -->
+    <section class="card spotlight" id="spotlight" aria-live="polite"></section>
+
+    <!-- Upcoming timeline -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Upcoming anniversaries</h2>
+        <p class="muted small">Sorted by how soon they come around</p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- All leaders -->
+    <section class="section">
+      <div class="section-head">
+        <h2>The leaders</h2>
+        <div class="filters" role="tablist">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="living">Living</button>
+          <button class="chip" data-filter="deceased">Deceased</button>
+        </div>
+      </div>
+      <div class="grid" id="leaders"></div>
+    </section>
+  </main>
+
+  <footer class="footer muted small">
+    Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
+    Dates use your local time zone.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
